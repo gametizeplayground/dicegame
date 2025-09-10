@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Board Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-background">
+            <img src="assets/login.png" alt="Login Background" class="login-bg-image">
+        </div>
+        <div class="login-content">
+            <div class="login-form-container">
+                <div class="login-form">
+                    <div class="form-group">
+                        <input type="text" id="playerName" class="form-input" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="playerEmail" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <button class="start-game-btn" id="startGameBtn">
+                        <img src="assets/starticon.png" alt="Start" class="start-icon">
+                        Start Game
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <!-- Banner Section -->
+        <header class="game-banner" id="gameBanner">
+            <img src="assets/banner.png" alt="Game Banner" class="banner-image">
+        </header>
+
+        <!-- Game Board -->
+        <main class="game-board">
+            <div class="board-container">
+                <div class="center-banner-overlay">
+                    <img src="assets/centerbanner.png" alt="Center Banner" class="center-banner-image">
+                </div>
+                <!-- 5x5 Grid -->
+                <div class="tile-grid">
+                    <!-- Row 1 -->
+                    <div class="tile" data-tile="01" data-type="start">
+                        <div class="tile-content">
+                            <img src="assets/starticon.png" alt="Start" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="02" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="03" data-type="blank">
+                        <div class="tile-content">
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="04" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="05" data-type="chances">
+                        <div class="tile-content">
+                            <img src="assets/chanceicon.png" alt="Chance" class="tile-icon">
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="tile" data-tile="20" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile empty"></div>
+                    <div class="tile empty"></div>
+                    <div class="tile empty"></div>
+                    <div class="tile" data-tile="06" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="tile" data-tile="19" data-type="blank">
+                        <div class="tile-content">
+
+                        </div>
+                    </div>
+                    <div class="tile empty"></div>
+                    <div class="tile empty"></div>
+                    <div class="tile empty"></div>
+                    <div class="tile" data-tile="07" data-type="blank">
+                        <div class="tile-content">
+
+                        </div>
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="tile" data-tile="18" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile empty"></div>
+                    <div class="tile empty"></div>
+                    <div class="tile empty"></div>
+                    <div class="tile" data-tile="08" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="tile" data-tile="17" data-type="info">
+                        <div class="tile-content">
+                            <img src="assets/infoicon.png" alt="Info" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="16" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="15" data-type="blank">
+                        <div class="tile-content">
+
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="14" data-type="quiz">
+                        <div class="tile-content">
+                            <img src="assets/quizicon.png" alt="Quiz" class="tile-icon">
+                        </div>
+                    </div>
+                    <div class="tile" data-tile="09" data-type="info">
+                        <div class="tile-content">
+                            <img src="assets/infoicon.png" alt="Info" class="tile-icon">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player Token -->
+                <div class="player-token" id="playerToken">
+                    <img src="assets/charactericon.png" alt="Player Character" class="character-icon">
+                </div>
+
+                <!-- 3D Dice -->
+                <div class="dice-3d-container" id="dice3DContainer">
+                    <div class="dice-3d" id="dice3D">
+                        <div class="dice-face dice-face-1" data-face="1">
+                            <div class="dot"></div>
+                        </div>
+                        <div class="dice-face dice-face-2" data-face="2">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <div class="dice-face dice-face-3" data-face="3">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <div class="dice-face dice-face-4" data-face="4">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <div class="dice-face dice-face-5" data-face="5">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <div class="dice-face dice-face-6" data-face="6">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Chances Counter -->
+        <div class="chances-counter">
+            <span><span id="remainingChances">1,000,000</span> Chances</span>
+        </div>
+
+        <!-- Bottom Dock -->
+        <footer class="game-dock">
+            <div class="dock-content">
+                <div class="dock-left">
+                    <button class="dock-btn rules-btn" id="rulesBtn">
+                        <img src="assets/gamerules.png" alt="Game Rules" class="dock-icon">
+                    </button>
+                </div>
+                <div class="dock-center-left">
+                    <button class="dock-btn chances-btn" id="chancesBtn">
+                        <img src="assets/chances.png" alt="Chances" class="dock-icon">
+                    </button>
+                </div>
+                <div class="dock-center-right">
+                    <button class="dock-btn rewards-btn" id="rewardsBtn">
+                        <img src="assets/reward.png" alt="Rewards" class="dock-icon">
+                    </button>
+                </div>
+                <div class="dock-right">
+                    <button class="dock-btn roll-dice-btn" id="dice">
+                        <img src="assets/dice.png" alt="Roll Dice" class="dock-icon">
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Quiz Question</h3>
+                <button class="close-btn" id="closeQuizModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="question" id="quizQuestion">
+                    What is the capital of France?
+                </div>
+                <div class="answers" id="quizAnswers">
+                    <button class="answer-btn" data-answer="A">A) London</button>
+                    <button class="answer-btn" data-answer="B">B) Paris</button>
+                    <button class="answer-btn" data-answer="C">C) Berlin</button>
+                    <button class="answer-btn" data-answer="D">D) Madrid</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Information</h3>
+                <button class="close-btn" id="closeInfoModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-content" id="infoContent">
+                    <i class="fas fa-info-circle"></i>
+                    <p>This is an information tile. You've gained valuable knowledge!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="chancesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Chance Opportunity</h3>
+                <button class="close-btn" id="closeChancesModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="chances-content" id="chancesContent">
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <div class="chance-wheel" id="spinningWheel">
+                            <div class="wheel-section" data-points="10"><span>10p</span></div>
+                            <div class="wheel-section" data-points="25"><span>25p</span></div>
+                            <div class="wheel-section" data-points="50"><span>50p</span></div>
+                            <div class="wheel-section" data-points="100"><span>100p</span></div>
+                            <div class="wheel-section" data-points="150"><span>150p</span></div>
+                            <div class="wheel-section" data-points="200"><span>200p</span></div>
+                        </div>
+                        <div class="wheel-center">
+                            <div class="center-button">SPIN</div>
+                        </div>
+                    </div>
+                    <button class="spin-btn" id="spinBtn">SPIN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rulesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Game Rules</h3>
+                <button class="close-btn" id="closeRulesModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="rules-content">
+                    <h4>How to Play:</h4>
+                    <ol>
+                        <li>Click the dice to roll and move your token</li>
+                        <li>Land on different tile types for various rewards</li>
+                        <li>Answer quiz questions to earn points</li>
+                        <li>Collect information and chance opportunities</li>
+                        <li>Redeem your points for rewards</li>
+                    </ol>
+                    <h4>Tile Types:</h4>
+                    <ul>
+                        <li><strong>START:</strong> Your starting position</li>
+                        <li><strong>QUIZ:</strong> Answer questions to earn points</li>
+                        <li><strong>INFO:</strong> Gain valuable information</li>
+                        <li><strong>CHANCES:</strong> Spin for random points</li>
+                        <li><strong>BLANK:</strong> Safe spaces with no action</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rewardsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Points Exchange</h3>
+                <button class="close-btn" id="closeRewardsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="rewards-content">
+                    <div class="points-display">
+                        <h4>Your Points: <span id="totalPoints">0</span></h4>
+                    </div>
+                    <div class="rewards-list">
+                        <div class="reward-item">
+                            <i class="fas fa-gift"></i>
+                            <span>Small Gift - 100 points</span>
+                            <button class="redeem-btn" data-cost="100">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Medium Prize - 500 points</span>
+                            <button class="redeem-btn" data-cost="500">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-crown"></i>
+                            <span>Grand Prize - 1000 points</span>
+                            <button class="redeem-btn" data-cost="1000">Redeem</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Chances Modal -->
+    <div class="modal" id="noChancesModal">
+        <div class="modal-content no-chances-modal">
+            <div class="modal-header">
+                <h3>Earn More Chances</h3>
+                <button class="close-btn" id="closeNoChancesModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="no-chances-content">
+                    <!-- Chances Balance -->
+                    <div class="balance-section">
+                        <div class="balance-display">
+                            <div class="balance-number" id="modalTotalChances">0</div>
+                            <div class="balance-label">Chances</div>
+                        </div>
+                        <div class="balance-icon">
+                            <i class="fas fa-dice"></i>
+                        </div>
+                    </div>
+
+                    <!-- Check-in System -->
+                    <div class="checkin-section">
+                        <h4>Daily Check-in</h4>
+                        <div class="checkin-status" id="checkinStatus">You've checked in for <span id="checkinDays">0</span> day(s)!</div>
+                        <div class="checkin-calendar">
+                            <div class="checkin-day" data-day="1">
+                                <div class="day-reward">+2</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            </div>
+                            <div class="checkin-day" data-day="2">
+                                <div class="day-reward">+3</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            </div>
+                            <div class="checkin-day" data-day="3">
+                                <div class="day-reward">+3</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            </div>
+                            <div class="checkin-day" data-day="4">
+                                <div class="day-reward">+2</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            </div>
+                            <div class="checkin-day" data-day="5">
+                                <div class="day-reward">+2</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            </div>
+                            <div class="checkin-day" data-day="6">
+                                <div class="day-reward">+5</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            </div>
+                            <div class="checkin-day" data-day="7">
+                                <div class="day-reward">+6</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="checkin-btn" id="checkinBtn">Check In Today</button>
+                    </div>
+
+                    <!-- Earn Chances Tasks -->
+                    <div class="earn-rewards-section">
+                        <h4>Earn Chances</h4>
+                        <div class="task-list">
+                            <div class="task-item">
+                                <div class="task-icon">
+                                    <i class="fas fa-share-alt"></i>
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Share with friends</div>
+                                    <div class="task-reward">+ 2 chances</div>
+                                </div>
+                                <button class="task-btn" id="shareBtn">Share</button>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Invite friends</div>
+                                    <div class="task-reward">+ 3 chances</div>
+                                </div>
+                                <button class="task-btn" id="inviteBtn">Invite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
