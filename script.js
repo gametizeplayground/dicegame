@@ -9,6 +9,10 @@ class DiceBoardGame {
         this.playerName = '';
         this.playerEmail = '';
         
+        // Lap completion tracking
+        this.lapCount = 0;
+        this.lastLapPosition = 1; // Track position when last lap was completed
+        
         // Check-in system
         this.checkinDays = 0;
         this.lastCheckinDate = null;
@@ -342,11 +346,11 @@ class DiceBoardGame {
         const dice3D = document.getElementById('dice3D');
         
         if (dice3DContainer && dice3D) {
-            // Reset dice position
+            // Initialize dice position properly
             dice3D.style.transform = 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)';
             dice3D.classList.remove('rolling');
             
-            // Show all faces during rolling animation
+            // Show all faces initially for rolling effect
             const allFaces = dice3D.querySelectorAll('.dice-face');
             allFaces.forEach(faceElement => {
                 faceElement.style.display = 'flex';
@@ -361,7 +365,7 @@ class DiceBoardGame {
         const dice3D = document.getElementById('dice3D');
         
         if (dice3D) {
-            // Ensure all faces are visible during rolling
+            // Show all faces during rolling animation for visual effect
             const allFaces = dice3D.querySelectorAll('.dice-face');
             allFaces.forEach(faceElement => {
                 faceElement.style.display = 'flex';
@@ -396,8 +400,17 @@ class DiceBoardGame {
                 targetFace.style.display = 'flex';
             }
             
-            // Reset dice rotation to show the face properly
-            dice3D.style.transform = 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)';
+            // Set proper rotation to show the face correctly
+            const rotations = {
+                1: 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)',
+                2: 'rotateX(0deg) rotateY(90deg) rotateZ(0deg)',
+                3: 'rotateX(0deg) rotateY(180deg) rotateZ(0deg)',
+                4: 'rotateX(0deg) rotateY(270deg) rotateZ(0deg)',
+                5: 'rotateX(90deg) rotateY(0deg) rotateZ(0deg)',
+                6: 'rotateX(-90deg) rotateY(0deg) rotateZ(0deg)'
+            };
+            
+            dice3D.style.transform = rotations[face] || 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)';
         }
     }
     
@@ -414,6 +427,9 @@ class DiceBoardGame {
         const currentIndex = this.tileOrder.indexOf(startPosition);
         const newIndex = (currentIndex + steps) % this.tileOrder.length;
         const finalPosition = this.tileOrder[newIndex];
+        
+        // Check for lap completion
+        this.checkLapCompletion(startPosition, finalPosition, steps);
         
         // Update current position
         this.currentPosition = finalPosition;
@@ -555,6 +571,24 @@ class DiceBoardGame {
         }
     }
     
+    checkLapCompletion(startPosition, finalPosition, steps) {
+        // Check if player has moved past the start tile (position 1) during this move
+        const startIndex = this.tileOrder.indexOf(1); // Start tile index
+        const startPosIndex = this.tileOrder.indexOf(startPosition);
+        const finalPosIndex = this.tileOrder.indexOf(finalPosition);
+        
+        // If we started before the start tile and ended at or after it, we completed a lap
+        if (startPosIndex < startIndex && finalPosIndex >= startIndex) {
+            this.lapCount++;
+            this.lastLapPosition = finalPosition;
+            
+            // Award 50 points for lap completion
+            this.totalPoints += 50;
+            this.showNotification(`🎉 Lap ${this.lapCount} completed! You earned 50 points!`, "success");
+            this.updateUI();
+        }
+    }
+
     handleStartTile() {
         this.showNotification("Welcome back to the start! You've completed a full lap!", "success");
     }
@@ -566,11 +600,16 @@ class DiceBoardGame {
     
     handleInfoTile() {
         const infoMessages = [
-            "Did you know? Regular exercise can boost your mental health!",
-            "Fun fact: The human brain contains approximately 86 billion neurons.",
-            "Tip: Drinking water regularly helps maintain optimal brain function.",
-            "Interesting: The Great Wall of China is visible from space!",
-            "Fact: Honey never spoils - archaeologists have found edible honey in ancient Egyptian tombs."
+            "Did you know? Skechers was founded in 1992 in Manhattan Beach, California!",
+            "Fun fact: The name 'Skechers' comes from the word 'skecher' meaning someone who sits around.",
+            "Tip: Skechers Memory Foam technology provides all-day comfort for your feet!",
+            "Interesting: Skechers has been a sponsor of major marathons and walking events worldwide!",
+            "Fact: Skechers' signature 'S' logo represents the brand's commitment to style and comfort!",
+            "Did you know? Skechers offers shoes for all ages, from kids to seniors!",
+            "Fun fact: The Skechers Go Walk series revolutionized the walking shoe industry!",
+            "Tip: Skechers shoes are designed with both fashion and function in mind!",
+            "Interesting: Skechers has collaborated with celebrities like Demi Lovato and Britney Spears!",
+            "Fact: Skechers is one of the fastest-growing footwear brands in the world!"
         ];
         
         const randomMessage = infoMessages[Math.floor(Math.random() * infoMessages.length)];
@@ -737,7 +776,6 @@ class DiceBoardGame {
     }
     
     updateUI() {
-        document.getElementById('remainingChances').textContent = this.remainingChances.toLocaleString();
         document.getElementById('totalPoints').textContent = this.totalPoints;
     }
     

@@ -32,6 +32,34 @@ body {
     overflow-x: hidden;
 }
 
+/* Disable scrolling on mobile for game */
+@media (max-width: 768px) {
+    body {
+        overflow: hidden;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+    }
+    
+    /* Re-enable scrolling when login page is active */
+    body.login-page {
+        overflow: auto;
+        position: static;
+        width: auto;
+        height: auto;
+        touch-action: auto;
+    }
+    
+    /* Prevent touch scrolling on game elements */
+    .game-container,
+    .game-board,
+    .board-container {
+        touch-action: none;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
 /* Login Page Styles */
 .login-container {
     position: fixed;
@@ -94,7 +122,7 @@ body {
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.5rem;
 }
 
 .form-group {
@@ -113,7 +141,7 @@ body {
 }
 
 .form-input {
-    padding: 0.7rem 0.9rem;
+    padding: 0.9rem 0.9rem;
     border: 2px solid var(--accent-color);
     border-radius: 20px;
     font-size: 0.9rem;
@@ -145,7 +173,7 @@ body {
     background: var(--secondary-color);
     color: white;
     border: none;
-    padding: 0.8rem 1.5rem;
+    padding: 1rem 1.5rem;
     border-radius: 20px;
     font-size: 1rem;
     font-weight: bold;
@@ -155,7 +183,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    margin-top: 0.5rem;
+    margin-top: 0.3rem;
     box-shadow: 
         0 4px 0 0 #c0392b,
         0 6px 12px rgba(255, 107, 53, 0.3);
@@ -189,7 +217,8 @@ body {
 @media (max-width: 768px) {
     .login-content {
         padding: 1.5rem;
-        padding-bottom: 3rem;
+        padding-bottom: 8rem; /* Increased from 3rem to move form higher */
+        align-items: flex-end; /* Keep at bottom but with more padding */
     }
     
     .login-form-container {
@@ -199,12 +228,12 @@ body {
     }
     
     .form-input {
-        padding: 0.6rem 0.8rem;
+        padding: 0.8rem 0.8rem;
         font-size: 0.85rem;
     }
     
     .start-game-btn {
-        padding: 0.7rem 1.2rem;
+        padding: 0.9rem 1.2rem;
         font-size: 0.9rem;
     }
     
@@ -217,7 +246,7 @@ body {
 @media (max-width: 480px) {
     .login-content {
         padding: 1rem;
-        padding-bottom: 2rem;
+        padding-bottom: 6rem; /* Increased from 2rem to move form higher */
     }
     
     .login-form-container {
@@ -227,7 +256,7 @@ body {
     }
     
     .form-group {
-        gap: 0.2rem;
+        gap: 0.1rem;
     }
     
     .form-label {
@@ -235,12 +264,12 @@ body {
     }
     
     .form-input {
-        padding: 0.5rem 0.7rem;
+        padding: 0.7rem 0.7rem;
         font-size: 0.8rem;
     }
     
     .start-game-btn {
-        padding: 0.6rem 1rem;
+        padding: 0.8rem 1rem;
         font-size: 0.85rem;
         gap: 0.4rem;
     }
@@ -286,10 +315,6 @@ body {
         max-width: 60vh;
     }
     
-    .chances-counter {
-        width: 60vh; /* Match game container width */
-        max-width: 60vh;
-    }
 }
 
 /* Banner Styles */
@@ -331,10 +356,10 @@ body {
 
 .board-container {
     position: relative;
-    width: 70vmin;
-    height: 70vmin;
-    max-width: 350px;
-    max-height: 350px;
+    width: 65vmin;
+    height: 65vmin;
+    max-width: 320px;
+    max-height: 320px;
     padding: 0;
     margin: 0;
     box-sizing: border-box;
@@ -679,16 +704,17 @@ body {
 .dice-base {
     width: 70px;
     height: 70px;
-    background: linear-gradient(145deg, #f0f0f0, #d0d0d0);
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 50%, #d5d5d5 100%);
     border-radius: 50%;
     box-shadow: 
-        0 8px 16px rgba(0, 0, 0, 0.2),
-        inset 0 2px 4px rgba(255, 255, 255, 0.8),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+        0 12px 24px rgba(0, 0, 0, 0.15),
+        inset 0 3px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .dice {
@@ -698,6 +724,8 @@ body {
     transform-style: preserve-3d;
     transition: transform 0.6s ease-in-out;
     cursor: pointer;
+    perspective: 1000px;
+    transform-origin: center center;
 }
 
 .dice.rolling {
@@ -716,8 +744,8 @@ body {
     position: absolute;
     width: 45px;
     height: 45px;
-    background: linear-gradient(145deg, #ffffff, #f0f0f0);
-    border: 2px solid #333;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 50%, #e8e8e8 100%);
+    border: none;
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -726,9 +754,12 @@ body {
     font-weight: bold;
     color: #333;
     box-shadow: 
-        0 4px 8px rgba(0, 0, 0, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.2),
         inset 0 1px 2px rgba(255, 255, 255, 0.8),
         inset 0 -1px 2px rgba(0, 0, 0, 0.1);
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    margin: -0.5px;
 }
 
 .dice-face[data-face="1"] { transform: rotateY(0deg) translateZ(22.5px); }
@@ -738,15 +769,23 @@ body {
 .dice-face[data-face="5"] { transform: rotateX(90deg) translateZ(22.5px); }
 .dice-face[data-face="6"] { transform: rotateX(-90deg) translateZ(22.5px); }
 
+/* Ensure proper face alignment and eliminate seams */
+.dice-face {
+    outline: none;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
 .dot {
     width: 7px;
     height: 7px;
-    background: radial-gradient(circle, #333 0%, #000 100%);
+    background: radial-gradient(circle, #2c2c2c 0%, #1a1a1a 70%, #000 100%);
     border-radius: 50%;
     position: absolute;
     box-shadow: 
-        0 1px 2px rgba(0, 0, 0, 0.3),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3),
+        0 0 0 0.5px rgba(0, 0, 0, 0.1);
 }
 
 .dice-face[data-face="1"] .dot { top: 50%; left: 50%; transform: translate(-50%, -50%); }
@@ -783,25 +822,6 @@ body {
     z-index: -1;
 }
 
-/* Chances Counter */
-.chances-counter {
-    background: transparent;
-    color: #ffffff;
-    text-align: center;
-    padding: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: bold;
-    position: absolute;
-    top: 78%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: auto;
-    z-index: 200;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    pointer-events: none;
-}
 
 
 /* Modal Styles */
@@ -914,7 +934,7 @@ body {
 /* Info Modal */
 .info-content {
     text-align: center;
-    color: white;
+    color: black;
 }
 
 .info-content i {
@@ -1127,6 +1147,25 @@ body {
     color: white;
 }
 
+/* Rules Modal Mobile Styles */
+@media (max-width: 768px) {
+    #rulesModal .modal-content {
+        max-height: 80vh;
+        margin: 5% auto;
+    }
+    
+    #rulesModal .modal-body {
+        max-height: 60vh;
+        overflow-y: auto;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* Internet Explorer 10+ */
+    }
+    
+    #rulesModal .modal-body::-webkit-scrollbar {
+        display: none; /* WebKit */
+    }
+}
+
 .points-display {
     text-align: center;
     margin-bottom: 2rem;
@@ -1198,10 +1237,6 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .chances-counter {
-        top: 75%;
-        font-size: 0.8rem;
-    }
     
     .dock-content {
         gap: 1rem;
@@ -1257,8 +1292,8 @@ body {
     }
     
     .board-container {
-        width: 90vmin;
-        height: 90vmin;
+        width: 85vmin;
+        height: 85vmin;
     }
     
     .tile-content {
@@ -1286,11 +1321,6 @@ body {
 }
 
 @media (max-width: 480px) {
-    .chances-counter {
-        top: 100%;
-        font-size: 0.8rem;
-        padding: 0.3rem;
-    }
     
     .game-dock {
         padding: 0.5rem 0.6rem;
@@ -1428,6 +1458,8 @@ body {
     transform-style: preserve-3d;
     transition: transform 0.6s ease;
     animation: dropDown 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    perspective: 1000px;
+    transform-origin: center center;
 }
 
 .dice-3d.rolling {
@@ -1438,18 +1470,22 @@ body {
     position: absolute;
     width: 60px;
     height: 60px;
-    background: #ffffff;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 50%, #e8e8e8 100%);
+    border: none;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 
-        0 4px 8px rgba(0, 0, 0, 0.15),
-        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+        0 6px 12px rgba(0, 0, 0, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
     flex-wrap: wrap;
     padding: 6px;
     box-sizing: border-box;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    margin: -0.5px;
 }
 
 /* 3D Face Positioning */
@@ -1464,9 +1500,13 @@ body {
 .dice-face .dot {
     width: 8px;
     height: 8px;
-    background: #333;
+    background: radial-gradient(circle, #2c2c2c 0%, #1a1a1a 70%, #000 100%);
     border-radius: 50%;
     position: absolute;
+    box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3),
+        0 0 0 0.5px rgba(0, 0, 0, 0.1);
 }
 
 /* Face 1 - Center dot */
