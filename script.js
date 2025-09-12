@@ -21,7 +21,8 @@ class DiceBoardGame {
         // Mission completion tracking
         this.missionsCompleted = {
             share: false,
-            invite: false
+            invite: false,
+            eventCheckin: false
         };
         
         // Tile configuration - matches actual HTML tile numbering
@@ -249,6 +250,7 @@ class DiceBoardGame {
         document.getElementById('checkinBtn').addEventListener('click', () => this.handleCheckin());
         document.getElementById('shareBtn').addEventListener('click', () => this.showShareOptions());
         document.getElementById('inviteBtn').addEventListener('click', () => this.handleInviteFriends());
+        document.getElementById('eventCheckinBtn').addEventListener('click', () => this.handleEventCheckin());
         
         // Dock buttons
         document.getElementById('rulesBtn').addEventListener('click', () => this.openModal('rulesModal'));
@@ -883,6 +885,7 @@ class DiceBoardGame {
     updateMissionButtons() {
         const shareBtn = document.getElementById('shareBtn');
         const inviteBtn = document.getElementById('inviteBtn');
+        const eventCheckinBtn = document.getElementById('eventCheckinBtn');
         
         // Update share button
         if (this.missionsCompleted.share) {
@@ -904,6 +907,17 @@ class DiceBoardGame {
             inviteBtn.textContent = 'Invite';
             inviteBtn.disabled = false;
             inviteBtn.classList.remove('claimed');
+        }
+        
+        // Update event check-in button
+        if (this.missionsCompleted.eventCheckin) {
+            eventCheckinBtn.textContent = 'Claimed';
+            eventCheckinBtn.disabled = true;
+            eventCheckinBtn.classList.add('claimed');
+        } else {
+            eventCheckinBtn.textContent = 'Scan QR';
+            eventCheckinBtn.disabled = false;
+            eventCheckinBtn.classList.remove('claimed');
         }
     }
     
@@ -1044,6 +1058,156 @@ class DiceBoardGame {
         this.updateNoChancesModal();
         
         this.showNotification('Invite sent! You earned 3 chances!', 'success');
+    }
+    
+    handleEventCheckin() {
+        // Simulate QR code scanning for event check-in
+        this.showEventCheckinModal();
+    }
+    
+    showEventCheckinModal() {
+        // Create QR scanner modal
+        const qrModal = document.createElement('div');
+        qrModal.className = 'qr-scanner-modal';
+        qrModal.innerHTML = `
+            <div class="qr-scanner-content">
+                <h3>Event Check-in</h3>
+                <div class="qr-scanner-area">
+                    <div class="qr-scanner-box">
+                        <video id="qrVideo" autoplay playsinline></video>
+                        <canvas id="qrCanvas" style="display: none;"></canvas>
+                        <div class="qr-overlay">
+                            <div class="qr-frame"></div>
+                            <p>Position QR code within the frame</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="qr-scanner-buttons">
+                    <button class="qr-scan-btn" id="startScanBtn">Start Camera</button>
+                    <button class="qr-cancel-btn" id="cancelQrBtn">Cancel</button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(qrModal);
+        
+        // Add event listeners
+        document.getElementById('startScanBtn').addEventListener('click', () => {
+            this.startCameraScan(qrModal);
+        });
+        
+        document.getElementById('cancelQrBtn').addEventListener('click', () => {
+            this.stopCameraScan();
+            document.body.removeChild(qrModal);
+        });
+        
+        // Close on outside click
+        qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) {
+                this.stopCameraScan();
+                document.body.removeChild(qrModal);
+            }
+        });
+    }
+    
+    async startCameraScan(modal) {
+        const video = document.getElementById('qrVideo');
+        const canvas = document.getElementById('qrCanvas');
+        const startBtn = document.getElementById('startScanBtn');
+        
+        try {
+            // Request camera access
+            const stream = await navigator.mediaDevices.getUserMedia({ 
+                video: { 
+                    facingMode: 'environment', // Use back camera on mobile
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                } 
+            });
+            
+            video.srcObject = stream;
+            startBtn.textContent = 'Scanning...';
+            startBtn.disabled = true;
+            
+            // Start QR code detection
+            this.startQRDetection(video, canvas, modal);
+            
+        } catch (error) {
+            console.error('Error accessing camera:', error);
+            this.showNotification('Camera access denied. Please allow camera access to scan QR codes.', 'error');
+            
+            // Fallback to simulate scan
+            setTimeout(() => {
+                this.completeEventCheckin();
+                document.body.removeChild(modal);
+            }, 2000);
+        }
+    }
+    
+    startQRDetection(video, canvas, modal) {
+        const context = canvas.getContext('2d');
+        let scanning = true;
+        
+        const scanFrame = () => {
+            if (!scanning) return;
+            
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                
+                // Simple QR code detection simulation
+                // In a real implementation, you would use a QR code library like jsQR
+                const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                
+                // For demo purposes, we'll simulate QR detection after 3 seconds
+                if (Math.random() < 0.1) { // 10% chance per frame to simulate detection
+                    this.handleQRDetected(modal);
+                    return;
+                }
+            }
+            
+            requestAnimationFrame(scanFrame);
+        };
+        
+        // Start scanning
+        scanFrame();
+        
+        // Auto-detect after 5 seconds for demo purposes
+        setTimeout(() => {
+            if (scanning) {
+                this.handleQRDetected(modal);
+            }
+        }, 5000);
+    }
+    
+    handleQRDetected(modal) {
+        this.stopCameraScan();
+        this.showNotification('QR Code detected! Processing check-in...', 'success');
+        
+        setTimeout(() => {
+            this.completeEventCheckin();
+            document.body.removeChild(modal);
+        }, 1500);
+    }
+    
+    stopCameraScan() {
+        const video = document.getElementById('qrVideo');
+        if (video && video.srcObject) {
+            const tracks = video.srcObject.getTracks();
+            tracks.forEach(track => track.stop());
+            video.srcObject = null;
+        }
+    }
+    
+    completeEventCheckin() {
+        // Award points for event check-in
+        this.totalPoints += 100;
+        this.missionsCompleted.eventCheckin = true;
+        this.updateUI();
+        this.updateNoChancesModal();
+        
+        this.showNotification('Event check-in successful! You earned 100 points!', 'success');
     }
     
     copyToClipboard(text) {
